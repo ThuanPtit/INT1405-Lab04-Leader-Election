@@ -15,11 +15,12 @@
 
 ## 3. Bài giảng
 
-Lecture 04 – Distributed Leader Election Simulator.
+Lecture 04 – Processes, Threads, Mutual Exclusion & Election Algorithms.
 
-## 4. Chương sách
+## 4. Chương sách và phần/slide liên quan
 
-PDF đề bài giữa kỳ không ghi số chương sách cụ thể cho từng lab (chỉ ghi Lecture 04). Tài liệu tham khảo: Tanenbaum & van Steen – _Distributed Systems_, phần về Election Algorithms (thuật toán Bully).
+- **Sách:** Tanenbaum & van Steen – **Chương 3** (Mục 3.1–3.5: Processes) & **Chương 6** (Mục 6.3, 6.5: Synchronization).
+- **Phần / Slide liên quan:** Phần thuật toán bầu chọn lãnh đạo (Bully / Ring) và bài Lab thực hành của Lecture 04.
 
 ## 5. Chủ đề kiến thức
 
