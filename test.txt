@@ -1,0 +1,23 @@
+CÁCH CHẠY BÀI LAB BẦU CHỌN LEADER (BULLY ALGORITHM)
+=====================================================
+
+1. Chạy trực tiếp
+   Mở terminal tại thư mục lab4_leader_election và chạy:
+
+       python bully_simulator.py
+
+   Chương trình tự chạy kịch bản: khởi tạo P1..P5 qua UDP socket, P5 làm
+   leader, mô phỏng P5 sập, các node phát hiện timeout và bầu P4 làm leader mới.
+
+2. Lưu log ra file
+   Trên Linux/macOS:
+       python bully_simulator.py > trace_output.log 2>&1
+
+   Trên PowerShell:
+       python bully_simulator.py | Out-File -Encoding utf8 trace_output.log
+
+3. Chạy nhanh trên Windows
+   Nhấp đúp file run_test.bat.
+
+Kết quả mong đợi: dòng [VERIFICATION] Cluster New Leader is: P4 và
+[VERIFICATION] Consensus check: P1=4, P2=4, P3=4, P4=4.
