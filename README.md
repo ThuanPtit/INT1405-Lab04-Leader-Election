@@ -132,3 +132,25 @@ python bully_simulator.py     # chạy toàn bộ kịch bản (~10 giây)
 | `OSError: [WinError 10048] Address already in use`              | Port 5001–5005 đang bận → đóng tiến trình cũ hoặc chờ vài giây rồi chạy lại                   |
 | Console lỗi font tiếng Việt                                     | Chạy `chcp 65001` trong PowerShell                                                            |
 | Thứ tự các dòng `Timeout detected!` khác nhau giữa các lần chạy | Bình thường: các node phát hiện gần như đồng thời (cách nhau vài ms), kết quả cuối luôn là P4 |
+
+## 11. Kết quả thực thi và ảnh chụp màn hình
+
+Chương trình đã chạy thật trên máy (Python 3.11, Windows 11), ảnh chụp nằm trong `screenshots/`:
+
+| Ảnh | Chạy lệnh gì | Kết quả thấy trong ảnh | File sinh ra |
+| --- | --- | --- | --- |
+| `screenshots/demoLab4.png` | `python bully_simulator.py` (terminal trong VS Code) | 5 node khởi tạo P1–P5 (port 5001–5005), Leader ban đầu P5; sau `[SYSTEM] Active Leader P5 terminated.`: các dòng `Timeout detected! Initiating Election...`, `Send ELECTION -> ...`, `Recv ELECTION from P... -> Reply OK`, `Recv OK from P...`, `Got OK from higher node -> yield, waiting COORDINATOR`, `Timeout waiting for P5 -> NEW LEADER!`, `Broadcast COORDINATOR victory to ...`, `Recv COORDINATOR from P4 -> Leader=P4`; cuối cùng **`[VERIFICATION] Cluster New Leader is: P4`** và **`Consensus check: P1=4, P2=4, P3=4, P4=4`** | `trace_output.log` (log console của lần chạy — lưu bằng `python bully_simulator.py | Tee-Object trace_output.log`) |
+| `screenshots/election-trace.png` | `python bully_simulator.py | Select-Object -Last 36` (chụp bổ sung trong cửa sổ console riêng) | 36 dòng cuối của trace, từ `Timeout detected!` đến **`Consensus check: P1=4, P2=4, P3=4, P4=4`** | — |
+
+- Không sinh file dữ liệu khác; chương trình chỉ in console và tự thoát sau ~10 giây.
+
+## 12. Dữ liệu mẫu, file sinh ra và kết quả kiểm tra
+
+Đã chạy lại khi hoàn thiện: `python bully_simulator.py` → **`[VERIFICATION] Cluster New Leader is: P4`**, **`Consensus check: P1=4, P2=4, P3=4, P4=4`**. **Lưu ý: lab này không có unit test riêng** — `bully_simulator.py` tự chạy kịch bản và tự kiểm chứng (in phần `[VERIFICATION]` ở cuối).
+
+| File | Dữ liệu mẫu | Sinh ra khi chạy | Có trên GitHub |
+| --- | --- | --- | --- |
+| `bully_simulator.py` | Cấu hình cố định 5 node P1–P5 giao tiếp UDP trên `127.0.0.1`, port 5001–5005; kịch bản: P5 làm leader ban đầu → tắt P5 → P1–P3 time-out → bầu P4 | In console; lưu `trace_output.log` (log lần chạy) | Có |
+| `test.txt` | **File ghi chú hướng dẫn chạy** (cách chạy `bully_simulator.py`, cách lưu log trên Linux/macOS/Windows) — không phải file test | Không | Có |
+| `run_test.bat` | Script .bat chỉ gọi `python bully_simulator.py` (không có unit test) | — | Có |
+| `REPORT.md`, `trace_output.log` | — | `trace_output.log`: log lần chạy thật | Có |
